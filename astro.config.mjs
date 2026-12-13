@@ -1,16 +1,12 @@
 import { defineConfig } from "astro/config";
 import react from "@astrojs/react";
 import sitemap from "@astrojs/sitemap";
-import cloudflare from "@astrojs/cloudflare";
 import tailwindcss from "@tailwindcss/vite";
 
 export default defineConfig({
   site: "https://saiswitch.com",
   trailingSlash: "never",
   output: "static",
-  adapter: cloudflare({
-    imageService: "passthrough",
-  }),
   integrations: [
     react(),
     sitemap({
@@ -22,8 +18,5 @@ export default defineConfig({
     build: {
       minify: true,
     },
-  },
-  image: {
-    domains: ["saiswitch.vercel.app"],
   },
 });
