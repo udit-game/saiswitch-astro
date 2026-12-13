@@ -11,7 +11,6 @@ const links = [
 
 <header
   class="fixed top-0 left-0 right-0 z-50 bg-white/70 backdrop-blur-xl border-b border-gray-200/50 shadow-sm"
-  transition:persist="header"
 >
   <nav class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between h-16">
     <!-- Logo -->
@@ -103,37 +102,32 @@ const links = [
 </header>
 
 <script>
-  function setupNav() {
+  // Single event handles both initial load and View Transition navigations
+  document.addEventListener("astro:page-load", () => {
     const btn = document.getElementById("mobile-menu-btn");
     const menu = document.getElementById("mobile-menu");
-    btn?.addEventListener("click", () => {
-      const open = menu?.classList.toggle("hidden") === false;
-      btn.setAttribute("aria-expanded", String(open));
+    if (!btn || !menu) return;
+
+    // Clone button to remove any stale listeners from prior page
+    const fresh = btn.cloneNode(true) as HTMLElement;
+    btn.parentNode?.replaceChild(fresh, btn);
+
+    fresh.addEventListener("click", () => {
+      const isOpen = menu.classList.toggle("hidden") === false;
+      fresh.setAttribute("aria-expanded", String(isOpen));
+      // Swap icon between hamburger and X
+      const svg = fresh.querySelector("svg");
+      if (svg) {
+        svg.innerHTML = isOpen
+          ? '<path d="M6 6l12 12M6 18L18 6"/>'
+          : '<path d="M4 6h16M4 12h16M4 18h16"/>';
+      }
     });
 
-    function updateActiveLink() {
-      const path = window.location.pathname;
-      document.querySelectorAll("[data-nav-link]").forEach((link) => {
-        const href = link.getAttribute("href") || "";
-        const isActive = href === "/" ? path === "/" : path.startsWith(href);
-
-        if (isActive) {
-          link.classList.remove("text-navy/60", "hover:text-navy", "hover:bg-navy/5");
-          link.classList.add("text-breeze", "bg-breeze/10");
-        } else {
-          link.classList.remove("text-breeze", "bg-breeze/10");
-          link.classList.add("text-navy/60", "hover:text-navy", "hover:bg-navy/5");
-        }
-      });
-
-      menu?.classList.add("hidden");
-      btn?.setAttribute("aria-expanded", "false");
-    }
-
-    updateActiveLink();
-    document.addEventListener("astro:after-swap", updateActiveLink);
-  }
-
-  setupNav();
-  document.addEventListener("astro:after-swap", setupNav);
+    // Close mobile menu on page load (in case it was open)
+    menu.classList.add("hidden");
+    fresh.setAttribute("aria-expanded", "false");
+    const svg = fresh.querySelector("svg");
+    if (svg) svg.innerHTML = '<path d="M4 6h16M4 12h16M4 18h16"/>';
+  });
 </script>
