@@ -64,9 +64,14 @@ h1, h2, h3, h4, h5, h6 {
 
 .animate-in {
   opacity: 0;
-  transform: translateY(40px);
-  transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1),
-              transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+  transform: translateY(30px);
+  transition: opacity 0.6s cubic-bezier(0.16, 1, 0.3, 1),
+              transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Images should never be invisible — only animate their container */
+img {
+  opacity: 1 !important;
 }
 .animate-in.is-visible {
   opacity: 1;
@@ -75,9 +80,9 @@ h1, h2, h3, h4, h5, h6 {
 
 .animate-left {
   opacity: 0;
-  transform: translateX(-40px);
-  transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1),
-              transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+  transform: translateX(-30px);
+  transition: opacity 0.6s cubic-bezier(0.16, 1, 0.3, 1),
+              transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
 }
 .animate-left.is-visible {
   opacity: 1;
@@ -86,9 +91,9 @@ h1, h2, h3, h4, h5, h6 {
 
 .animate-right {
   opacity: 0;
-  transform: translateX(40px);
-  transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1),
-              transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+  transform: translateX(30px);
+  transition: opacity 0.6s cubic-bezier(0.16, 1, 0.3, 1),
+              transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
 }
 .animate-right.is-visible {
   opacity: 1;
@@ -219,10 +224,10 @@ h1, h2, h3, h4, h5, h6 {
    VIEW TRANSITIONS
    ══════════════════════════════════════════ */
 ::view-transition-old(root) {
-  animation: vt-fade-out 200ms ease-out;
+  animation: vt-fade-out 100ms ease-out;
 }
 ::view-transition-new(root) {
-  animation: vt-fade-in 200ms ease-in;
+  animation: vt-fade-in 100ms ease-in;
 }
 
 @keyframes vt-fade-out {
