@@ -7,6 +7,10 @@ export default defineConfig({
   site: "https://saiswitch.com",
   trailingSlash: "never",
   output: "static",
+  prefetch: {
+    prefetchAll: true,
+    defaultStrategy: "viewport",
+  },
   integrations: [
     react(),
     sitemap({
