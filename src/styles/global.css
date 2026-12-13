@@ -224,10 +224,10 @@ img {
    VIEW TRANSITIONS
    ══════════════════════════════════════════ */
 ::view-transition-old(root) {
-  animation: vt-fade-out 100ms ease-out;
+  animation: none;
 }
 ::view-transition-new(root) {
-  animation: vt-fade-in 100ms ease-in;
+  animation: none;
 }
 
 @keyframes vt-fade-out {
