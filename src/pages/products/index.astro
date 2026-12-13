@@ -1,0 +1,171 @@
+---
+import BaseLayout from "@layouts/BaseLayout.astro";
+import { getCollection } from "astro:content";
+
+const products = (await getCollection("products")).sort(
+  (a, b) => a.data.order - b.data.order
+);
+
+const categories = [
+  { key: "all", label: "All Products" },
+  { key: "rotary", label: "Rotary" },
+  { key: "toggle", label: "Toggle" },
+  { key: "thermal", label: "Thermal" },
+  { key: "precision", label: "Precision" },
+  { key: "industrial", label: "Industrial" },
+];
+---
+
+<BaseLayout
+  title="Products – Rotary Switches, Toggle Switches & Thermal Controls | Sai Switch"
+  description="Browse Sai Switch's complete range of rotary switches, toggle switches, thermal cutoffs, precision controls, and industrial selector switches. Made in Faridabad, India."
+>
+  <!-- ══ HERO ══ -->
+  <section class="relative pt-12 pb-20 bg-gradient-to-br from-navy via-steel to-navy overflow-hidden">
+    <div class="absolute inset-0 pointer-events-none" aria-hidden="true">
+      <div class="particle" style="top:20%;left:15%;width:5px;height:5px"></div>
+      <div class="particle" style="top:50%;left:75%;width:4px;height:4px"></div>
+      <div class="particle" style="top:70%;left:35%;width:6px;height:6px"></div>
+    </div>
+
+    <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+      <p class="text-breeze font-medium text-sm tracking-widest uppercase mb-3">Our Range</p>
+      <h1 class="text-4xl sm:text-5xl font-extrabold text-white">
+        Products
+      </h1>
+      <p class="mt-4 text-white/50 max-w-xl mx-auto">
+        Precision-engineered switches and controls for fan regulators, industrial panels, and electronic equipment.
+      </p>
+    </div>
+
+    <svg class="absolute bottom-0 left-0 w-full" viewBox="0 0 1440 60" fill="none" preserveAspectRatio="none" aria-hidden="true">
+      <path d="M0 20C360 60 720 0 1080 40C1260 50 1360 20 1440 30V60H0Z" fill="#F0F9FF"/>
+    </svg>
+  </section>
+
+  <!-- ══ FILTERS + GRID ══ -->
+  <section class="py-16 bg-ice">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+      <!-- Filter chips -->
+      <div class="flex flex-wrap justify-center gap-2 mb-12" id="filter-bar">
+        {categories.map(({ key, label }) => (
+          <button
+            data-filter={key}
+            class:list={[
+              "px-5 py-2 rounded-full text-sm font-medium transition-all border",
+              key === "all"
+                ? "bg-navy text-white border-navy"
+                : "bg-white text-slate border-navy/10 hover:border-breeze hover:text-breeze",
+            ]}
+          >
+            {label}
+          </button>
+        ))}
+      </div>
+
+      <!-- Product grid -->
+      <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-8" id="product-grid">
+        {products.map((product) => (
+          <a
+            href={`/products/${product.id}`}
+            class="product-card reveal-on-scroll group block rounded-2xl overflow-hidden bg-white border border-navy/5"
+            data-category={product.data.category}
+          >
+            <!-- Image area -->
+            <div class="relative aspect-[4/3] bg-gradient-to-br from-sky to-ice p-8 flex items-center justify-center overflow-hidden">
+              <img
+                src={product.data.image}
+                alt={product.data.shortName}
+                width="280"
+                height="280"
+                class="object-contain group-hover:scale-110 transition-transform duration-700"
+                loading="lazy"
+                transition:name={`product-img-${product.id}`}
+              />
+              <!-- Category badge -->
+              <span class="absolute top-4 left-4 px-3 py-1 rounded-full text-xs font-medium bg-navy/80 text-white backdrop-blur-sm capitalize">
+                {product.data.category}
+              </span>
+            </div>
+
+            <!-- Info -->
+            <div class="p-6">
+              <h2 class="font-bold text-navy text-lg group-hover:text-breeze transition-colors leading-snug">
+                {product.data.shortName}
+              </h2>
+              <p class="mt-2 text-slate text-sm leading-relaxed line-clamp-2">
+                {product.data.description}
+              </p>
+
+              <!-- Feature pills -->
+              <div class="mt-4 flex flex-wrap gap-1.5">
+                {product.data.features.slice(0, 2).map((f) => (
+                  <span class="px-2.5 py-1 rounded-full text-xs bg-sky text-steel font-medium">
+                    {f}
+                  </span>
+                ))}
+              </div>
+
+              <div class="mt-5 flex items-center justify-between">
+                <span class="inline-flex items-center gap-1 text-breeze text-sm font-semibold">
+                  View Details
+                  <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 7h8M7 3l4 4-4 4"/></svg>
+                </span>
+                <span class="text-xs text-slate/50">Sai Switch</span>
+              </div>
+            </div>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- ══ CTA ══ -->
+  <section class="py-16 bg-gradient-to-r from-navy to-steel">
+    <div class="max-w-3xl mx-auto px-4 sm:px-6 text-center">
+      <h2 class="text-2xl sm:text-3xl font-bold text-white">Need a Custom Configuration?</h2>
+      <p class="mt-3 text-white/50">We manufacture switches to your specifications. Custom shaft lengths, contact ratings, and housing colours available for OEM orders.</p>
+      <a
+        href="https://wa.me/919810643288?text=Hi%2C%20I%20need%20a%20custom%20switch%20configuration"
+        target="_blank"
+        rel="noopener"
+        class="inline-flex items-center gap-2 mt-6 px-7 py-3 bg-breeze text-navy font-bold rounded-full cta-glow text-sm"
+      >
+        Discuss Your Requirements
+      </a>
+    </div>
+  </section>
+</BaseLayout>
+
+<script>
+  document.addEventListener("astro:page-load", () => {
+    const bar = document.getElementById("filter-bar");
+    const grid = document.getElementById("product-grid");
+    if (!bar || !grid) return;
+
+    bar.addEventListener("click", (e) => {
+      const btn = (e.target as HTMLElement).closest("[data-filter]") as HTMLButtonElement | null;
+      if (!btn) return;
+      const filter = btn.dataset.filter!;
+
+      // Update active state
+      bar.querySelectorAll("[data-filter]").forEach((b) => {
+        b.classList.remove("bg-navy", "text-white", "border-navy");
+        b.classList.add("bg-white", "text-slate", "border-navy/10");
+      });
+      btn.classList.remove("bg-white", "text-slate", "border-navy/10");
+      btn.classList.add("bg-navy", "text-white", "border-navy");
+
+      // Filter cards
+      grid.querySelectorAll("[data-category]").forEach((card) => {
+        const el = card as HTMLElement;
+        if (filter === "all" || el.dataset.category === filter) {
+          el.style.display = "";
+        } else {
+          el.style.display = "none";
+        }
+      });
+    });
+  });
+</script>

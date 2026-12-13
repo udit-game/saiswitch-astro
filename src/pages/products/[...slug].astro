@@ -1,0 +1,176 @@
+---
+import BaseLayout from "@layouts/BaseLayout.astro";
+import { getCollection, render } from "astro:content";
+
+export async function getStaticPaths() {
+  const products = await getCollection("products");
+  return products.map((product) => ({
+    params: { slug: product.id },
+    props: { product },
+  }));
+}
+
+const { product } = Astro.props;
+const { Content } = await render(product);
+
+const allProducts = await getCollection("products");
+const related = allProducts
+  .filter((p) => p.data.category === product.data.category && p.id !== product.id)
+  .slice(0, 3);
+
+const specs = product.data.specs || {};
+const whatsappMsg = encodeURIComponent(
+  `Hi, I'm interested in the ${product.data.shortName}. Can you share pricing and availability?`
+);
+---
+
+<BaseLayout
+  title={`${product.data.shortName} – Sai Switch`}
+  description={product.data.description}
+  image={product.data.image}
+>
+  <!-- ══ BREADCRUMB ══ -->
+  <div class="bg-ice border-b border-navy/5">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3">
+      <nav class="flex items-center gap-2 text-sm text-slate" aria-label="Breadcrumb">
+        <a href="/" class="hover:text-breeze transition-colors">Home</a>
+        <span class="text-slate/30">/</span>
+        <a href="/products" class="hover:text-breeze transition-colors">Products</a>
+        <span class="text-slate/30">/</span>
+        <span class="text-navy font-medium">{product.data.shortName}</span>
+      </nav>
+    </div>
+  </div>
+
+  <!-- ══ PRODUCT DETAIL ══ -->
+  <section class="py-12 lg:py-20 bg-ice">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid lg:grid-cols-2 gap-12 items-start">
+
+        <!-- Image -->
+        <div class="relative rounded-3xl bg-gradient-to-br from-sky to-white p-10 flex items-center justify-center aspect-square lg:sticky lg:top-24">
+          <div class="absolute top-6 left-6 px-3 py-1 rounded-full text-xs font-medium bg-navy/80 text-white capitalize">
+            {product.data.category}
+          </div>
+          <img
+            src={product.data.image}
+            alt={product.data.shortName}
+            width="480"
+            height="480"
+            class="object-contain drop-shadow-xl"
+            loading="eager"
+            transition:name={`product-img-${product.id}`}
+          />
+        </div>
+
+        <!-- Info -->
+        <div>
+          <h1 class="text-3xl sm:text-4xl font-extrabold text-navy leading-tight">
+            {product.data.title}
+          </h1>
+
+          <p class="mt-4 text-slate text-lg leading-relaxed">
+            {product.data.description}
+          </p>
+
+          <!-- CTA row -->
+          <div class="mt-8 flex flex-wrap gap-3">
+            <a
+              href={`https://wa.me/919810643288?text=${whatsappMsg}`}
+              target="_blank"
+              rel="noopener"
+              class="inline-flex items-center gap-2 px-7 py-3.5 bg-green-600 text-white font-bold rounded-full hover:bg-green-700 transition-colors text-sm"
+            >
+              <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 2C6.477 2 2 6.477 2 12c0 1.89.525 3.66 1.438 5.168L2 22l4.832-1.438A9.955 9.955 0 0012 22c5.523 0 10-4.477 10-10S17.523 2 12 2z"/></svg>
+              Get Pricing on WhatsApp
+            </a>
+            <a
+              href="tel:+919810643288"
+              class="inline-flex items-center gap-2 px-7 py-3.5 border border-navy/15 text-navy font-semibold rounded-full hover:bg-navy hover:text-white transition-colors text-sm"
+            >
+              Call +91 98106 43288
+            </a>
+          </div>
+
+          <!-- Features -->
+          <div class="mt-10">
+            <h2 class="text-lg font-bold text-navy mb-4">Key Features</h2>
+            <ul class="space-y-3">
+              {product.data.features.map((f) => (
+                <li class="flex items-start gap-3">
+                  <svg class="w-5 h-5 mt-0.5 text-breeze shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M5 13l4 4L19 7"/></svg>
+                  <span class="text-slate text-sm">{f}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          <!-- Specs -->
+          {Object.keys(specs).length > 0 && (
+            <div class="mt-10">
+              <h2 class="text-lg font-bold text-navy mb-4">Technical Specifications</h2>
+              <div class="rounded-xl border border-navy/10 overflow-hidden">
+                <table class="w-full text-sm">
+                  <tbody>
+                    {Object.entries(specs).map(([key, val], i) => (
+                      <tr class={i % 2 === 0 ? "bg-sky/30" : "bg-white"}>
+                        <td class="px-5 py-3 font-medium text-navy w-2/5">{key}</td>
+                        <td class="px-5 py-3 text-slate">{val}</td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          )}
+
+          <!-- Rendered markdown body -->
+          <div class="mt-10 prose prose-slate prose-sm max-w-none">
+            <Content />
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══ RELATED ══ -->
+  {related.length > 0 && (
+    <section class="py-16 bg-white border-t border-navy/5">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <h2 class="text-2xl font-bold text-navy mb-8">Related Products</h2>
+        <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+          {related.map((rel) => (
+            <a href={`/products/${rel.id}`} class="product-card group block rounded-2xl bg-ice border border-navy/5 overflow-hidden">
+              <div class="aspect-[4/3] bg-gradient-to-br from-sky to-ice p-6 flex items-center justify-center">
+                <img src={rel.data.image} alt={rel.data.shortName} width="200" height="200" class="object-contain group-hover:scale-105 transition-transform duration-500" loading="lazy" />
+              </div>
+              <div class="p-5">
+                <h3 class="font-semibold text-navy text-sm group-hover:text-breeze transition-colors">{rel.data.shortName}</h3>
+                <span class="inline-flex items-center gap-1 mt-2 text-breeze text-xs font-medium">
+                  View Details <svg width="12" height="12" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h6M6 3l3 3-3 3"/></svg>
+                </span>
+              </div>
+            </a>
+          ))}
+        </div>
+      </div>
+    </section>
+  )}
+
+  <!-- JSON-LD: Product -->
+  <script type="application/ld+json" set:html={JSON.stringify({
+    "@context": "https://schema.org",
+    "@type": "Product",
+    "name": product.data.title,
+    "description": product.data.description,
+    "image": new URL(product.data.image, Astro.site).toString(),
+    "brand": { "@type": "Brand", "name": "Sai Switch" },
+    "manufacturer": {
+      "@type": "Organization",
+      "name": "Sai Switch",
+      "url": "https://saiswitch.com",
+    },
+    "category": product.data.category,
+    "url": new URL(`/products/${product.id}`, Astro.site).toString(),
+  })} />
+</BaseLayout>

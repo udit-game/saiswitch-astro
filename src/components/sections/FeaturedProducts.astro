@@ -1,0 +1,79 @@
+---
+import { getCollection } from "astro:content";
+
+const products = (await getCollection("products"))
+  .sort((a, b) => a.data.order - b.data.order)
+  .slice(0, 6);
+---
+
+<section class="py-24 bg-ice relative">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <!-- Section header -->
+    <div class="text-center mb-16 reveal-on-scroll">
+      <span class="text-breeze text-sm font-semibold uppercase tracking-wider">Our Range</span>
+      <h2 class="mt-2 text-3xl sm:text-4xl font-bold text-navy">
+        Built to Perform, Designed to Last
+      </h2>
+      <p class="mt-4 text-slate max-w-2xl mx-auto">
+        From precision rotary switches to heavy-duty toggle controls — every product
+        is engineered for durability and tested for excellence.
+      </p>
+    </div>
+
+    <!-- Product grid -->
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+      {products.map((product) => (
+        <a
+          href={`/products/${product.id}`}
+          class="product-card group bg-white rounded-2xl overflow-hidden border border-gray-100 reveal-on-scroll"
+          transition:name={`product-${product.id}`}
+        >
+          <!-- Image -->
+          <div class="relative h-56 bg-gradient-to-br from-sky to-white flex items-center justify-center p-6 overflow-hidden">
+            <img
+              src={product.data.image}
+              alt={product.data.title}
+              class="w-40 h-40 object-contain group-hover:scale-110 transition-transform duration-500"
+              width="160"
+              height="160"
+              loading="lazy"
+            />
+            <!-- Category badge -->
+            <span class="absolute top-4 left-4 px-3 py-1 bg-navy/80 text-white text-xs font-medium rounded-full capitalize">
+              {product.data.category}
+            </span>
+          </div>
+
+          <!-- Content -->
+          <div class="p-5">
+            <h3 class="font-semibold text-navy text-lg group-hover:text-breeze transition-colors line-clamp-1">
+              {product.data.shortName}
+            </h3>
+            <p class="mt-2 text-slate text-sm leading-relaxed line-clamp-2">
+              {product.data.description}
+            </p>
+            <div class="mt-4 flex items-center gap-2 text-breeze text-sm font-medium">
+              View Details
+              <svg class="w-4 h-4 group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path d="M17 8l4 4m0 0l-4 4m4-4H3" />
+              </svg>
+            </div>
+          </div>
+        </a>
+      ))}
+    </div>
+
+    <!-- View all CTA -->
+    <div class="mt-12 text-center reveal-on-scroll">
+      <a
+        href="/products"
+        class="inline-flex items-center gap-2 px-8 py-3.5 bg-navy text-white font-semibold rounded-full hover:bg-steel transition-colors cta-glow"
+      >
+        View All Products
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path d="M17 8l4 4m0 0l-4 4m4-4H3" />
+        </svg>
+      </a>
+    </div>
+  </div>
+</section>

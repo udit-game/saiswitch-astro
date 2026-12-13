@@ -1,0 +1,238 @@
+---
+import BaseLayout from "@layouts/BaseLayout.astro";
+import { getCollection } from "astro:content";
+
+const products = (await getCollection("products")).sort(
+  (a, b) => a.data.order - b.data.order
+);
+const featured = products.slice(0, 4);
+---
+
+<BaseLayout
+  title="Sai Switch – Premium Rotary Switches, Fan Regulators & Potentiometers | Made in India"
+  description="Manufacturer of high-quality rotary switches, fan regulators, potentiometers, toggle switches and industrial control components. Engineered in Faridabad, India."
+>
+  <!-- ══ HERO ══ -->
+  <section class="relative min-h-[90vh] flex items-center overflow-hidden bg-gradient-to-br from-navy via-steel to-navy">
+    <!-- Floating particles -->
+    <div class="absolute inset-0 pointer-events-none" aria-hidden="true">
+      <div class="particle" style="top:15%;left:10%;width:6px;height:6px"></div>
+      <div class="particle" style="top:30%;left:80%;width:4px;height:4px"></div>
+      <div class="particle" style="top:60%;left:25%;width:5px;height:5px"></div>
+      <div class="particle" style="top:75%;left:70%;width:3px;height:3px"></div>
+      <div class="particle" style="top:45%;left:50%;width:5px;height:5px"></div>
+      <div class="particle" style="top:20%;left:60%;width:4px;height:4px"></div>
+    </div>
+
+    <!-- Radial glow -->
+    <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] rounded-full bg-breeze/5 blur-[120px]" aria-hidden="true"></div>
+
+    <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 grid lg:grid-cols-2 gap-12 items-center">
+      <div>
+        <p class="text-breeze font-medium text-sm tracking-widest uppercase mb-4">Engineered for Reliability</p>
+        <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold text-white leading-tight">
+          Power Your World<br/>
+          <span class="text-breeze">With Precision</span>
+        </h1>
+        <p class="mt-6 text-lg text-white/60 max-w-xl leading-relaxed">
+          Premium rotary switches, fan regulators, and potentiometers manufactured in Faridabad, India.
+          Built for performance. Trusted by industry.
+        </p>
+        <div class="mt-8 flex flex-wrap gap-4">
+          <a href="/products" class="inline-flex items-center gap-2 px-7 py-3.5 bg-breeze text-navy font-bold rounded-full cta-glow text-sm">
+            Explore Products
+            <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M3 8h10M9 4l4 4-4 4"/></svg>
+          </a>
+          <a href="/contact" class="inline-flex items-center gap-2 px-7 py-3.5 border border-white/20 text-white font-semibold rounded-full hover:bg-white/5 transition-colors text-sm">
+            Get a Quote
+          </a>
+        </div>
+
+        <!-- Trust strip -->
+        <div class="mt-12 flex flex-wrap gap-8 text-white/40 text-sm">
+          <div class="flex items-center gap-2">
+            <svg class="w-5 h-5 text-breeze/60" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></svg>
+            Quality Tested
+          </div>
+          <div class="flex items-center gap-2">
+            <svg class="w-5 h-5 text-breeze/60" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M3.055 11H5a2 2 0 012 2v1a2 2 0 002 2 2 2 0 012 2v2.945M8 3.935V5.5A2.5 2.5 0 0010.5 8h.5a2 2 0 012 2 2 2 0 104 0 2 2 0 012-2h1.064M15 20.488V18a2 2 0 012-2h3.064M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+            Made in India
+          </div>
+          <div class="flex items-center gap-2">
+            <svg class="w-5 h-5 text-breeze/60" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
+            25+ Years
+          </div>
+        </div>
+      </div>
+
+      <!-- Hero visual: product image placeholder with glow -->
+      <div class="relative flex items-center justify-center">
+        <div class="absolute w-72 h-72 rounded-full bg-breeze/10 blur-[80px]" aria-hidden="true"></div>
+        <img
+          src="/images/products/IMG_4788.webp"
+          alt="Sai Switch rotary thermostat switch"
+          width="400"
+          height="400"
+          class="relative drop-shadow-2xl"
+          loading="eager"
+          transition:name="hero-product"
+        />
+      </div>
+    </div>
+
+    <!-- Wave divider -->
+    <svg class="absolute bottom-0 left-0 w-full" viewBox="0 0 1440 80" fill="none" preserveAspectRatio="none" aria-hidden="true">
+      <path d="M0 40C240 80 480 0 720 40C960 80 1200 0 1440 40V80H0Z" fill="#F0F9FF"/>
+    </svg>
+  </section>
+
+  <!-- ══ PRODUCT CATEGORIES ══ -->
+  <section class="py-20 bg-ice">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center mb-14 reveal-on-scroll">
+        <p class="text-breeze font-medium text-sm tracking-widest uppercase mb-2">Our Range</p>
+        <h2 class="text-3xl sm:text-4xl font-bold text-navy">
+          Switches Engineered for Every Need
+        </h2>
+        <p class="mt-4 text-slate max-w-2xl mx-auto">
+          From compact fan regulators to heavy-duty industrial controls — precision-manufactured components that power millions of appliances and machines across India.
+        </p>
+      </div>
+
+      <!-- Category cards -->
+      <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+        {[
+          { icon: "⟳", title: "Rotary Switches", desc: "Fan regulators and speed controllers with smooth step action", color: "from-breeze/10 to-breeze/5" },
+          { icon: "⇅", title: "Toggle Switches", desc: "Heavy-duty ON/OFF control for industrial and commercial use", color: "from-gold/10 to-gold/5" },
+          { icon: "🌡", title: "Thermal Switches", desc: "Temperature sensing and thermal cutoff protection", color: "from-red-500/10 to-red-500/5" },
+          { icon: "◎", title: "Precision Switches", desc: "Sub-miniature controls for instrumentation and electronics", color: "from-purple-500/10 to-purple-500/5" },
+        ].map(({ icon, title, desc, color }) => (
+          <a href="/products" class="reveal-on-scroll group block p-6 rounded-2xl bg-gradient-to-br {color} border border-navy/5 hover:border-breeze/20 transition-all hover:shadow-lg">
+            <div class="text-3xl mb-4">{icon}</div>
+            <h3 class="text-navy font-semibold text-lg group-hover:text-breeze transition-colors">{title}</h3>
+            <p class="mt-2 text-slate text-sm leading-relaxed">{desc}</p>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- ══ FEATURED PRODUCTS ══ -->
+  <section class="py-20 bg-gradient-to-b from-ice to-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center mb-14 reveal-on-scroll">
+        <p class="text-breeze font-medium text-sm tracking-widest uppercase mb-2">Featured</p>
+        <h2 class="text-3xl sm:text-4xl font-bold text-navy">Our Best Sellers</h2>
+      </div>
+
+      <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+        {featured.map((product) => (
+          <a
+            href={`/products/${product.id}`}
+            class="product-card reveal-on-scroll group block rounded-2xl bg-white border border-navy/5 overflow-hidden"
+          >
+            <div class="aspect-square bg-gradient-to-br from-sky to-ice p-6 flex items-center justify-center">
+              <img
+                src={product.data.image}
+                alt={product.data.shortName}
+                width="240"
+                height="240"
+                class="object-contain group-hover:scale-105 transition-transform duration-500"
+                loading="lazy"
+              />
+            </div>
+            <div class="p-5">
+              <h3 class="font-semibold text-navy group-hover:text-breeze transition-colors text-sm">
+                {product.data.shortName}
+              </h3>
+              <p class="mt-1.5 text-slate text-xs leading-relaxed line-clamp-2">
+                {product.data.description}
+              </p>
+              <span class="inline-flex items-center gap-1 mt-3 text-breeze text-xs font-medium">
+                View Details
+                <svg width="12" height="12" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h6M6 3l3 3-3 3"/></svg>
+              </span>
+            </div>
+          </a>
+        ))}
+      </div>
+
+      <div class="text-center mt-10">
+        <a href="/products" class="inline-flex items-center gap-2 px-7 py-3 bg-navy text-white font-semibold rounded-full hover:bg-steel transition-colors text-sm">
+          View All Products
+          <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 8h10M9 4l4 4-4 4"/></svg>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══ WHY SAI SWITCH ══ -->
+  <section class="relative py-20 bg-navy overflow-hidden">
+    <!-- Background glow -->
+    <div class="absolute top-0 right-0 w-96 h-96 rounded-full bg-breeze/5 blur-[100px]" aria-hidden="true"></div>
+
+    <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center mb-14 reveal-on-scroll">
+        <p class="text-breeze font-medium text-sm tracking-widest uppercase mb-2">Why Us</p>
+        <h2 class="text-3xl sm:text-4xl font-bold text-white">Built Different</h2>
+      </div>
+
+      <div class="grid sm:grid-cols-3 gap-8">
+        {[
+          {
+            num: "25+",
+            label: "Years of Experience",
+            desc: "Manufacturing precision electrical components since our founding as Switch Technology India."
+          },
+          {
+            num: "50L+",
+            label: "Switches Produced",
+            desc: "Over five million switches shipped to appliance manufacturers, industrial OEMs, and distributors across India."
+          },
+          {
+            num: "500+",
+            label: "Satisfied Clients",
+            desc: "Fan manufacturers, appliance brands, panel builders, and export houses trust Sai Switch for consistent quality."
+          },
+        ].map(({ num, label, desc }) => (
+          <div class="reveal-on-scroll text-center p-8 rounded-2xl bg-white/5 border border-white/10">
+            <div class="text-4xl font-extrabold text-breeze">{num}</div>
+            <div class="mt-2 text-white font-semibold">{label}</div>
+            <p class="mt-3 text-white/50 text-sm leading-relaxed">{desc}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+
+    <!-- Wave divider -->
+    <svg class="absolute bottom-0 left-0 w-full" viewBox="0 0 1440 60" fill="none" preserveAspectRatio="none" aria-hidden="true">
+      <path d="M0 30C360 60 720 0 1080 30C1260 45 1360 50 1440 30V60H0Z" fill="#F0F9FF"/>
+    </svg>
+  </section>
+
+  <!-- ══ CTA ══ -->
+  <section class="py-20 bg-ice">
+    <div class="max-w-3xl mx-auto px-4 sm:px-6 text-center reveal-on-scroll">
+      <h2 class="text-3xl sm:text-4xl font-bold text-navy">
+        Ready to Power Your Next Project?
+      </h2>
+      <p class="mt-4 text-slate text-lg">
+        Whether you need 100 switches or 100,000 — get a quote in minutes. Custom configurations available.
+      </p>
+      <div class="mt-8 flex flex-wrap justify-center gap-4">
+        <a
+          href="https://wa.me/919810643288?text=Hi%2C%20I%27m%20interested%20in%20Sai%20Switch%20products"
+          target="_blank"
+          rel="noopener"
+          class="inline-flex items-center gap-2 px-7 py-3.5 bg-green-600 text-white font-bold rounded-full hover:bg-green-700 transition-colors text-sm"
+        >
+          <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 2C6.477 2 2 6.477 2 12c0 1.89.525 3.66 1.438 5.168L2 22l4.832-1.438A9.955 9.955 0 0012 22c5.523 0 10-4.477 10-10S17.523 2 12 2z"/></svg>
+          WhatsApp Us
+        </a>
+        <a href="/contact" class="inline-flex items-center gap-2 px-7 py-3.5 bg-navy text-white font-semibold rounded-full hover:bg-steel transition-colors text-sm">
+          Contact Us
+        </a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

@@ -1,0 +1,110 @@
+---
+const currentPath = Astro.url.pathname;
+
+const links = [
+  { href: "/", label: "Home" },
+  { href: "/products", label: "Products" },
+  { href: "/about", label: "About" },
+  { href: "/contact", label: "Contact" },
+];
+---
+
+<header
+  class="fixed top-0 left-0 right-0 z-50 bg-navy/90 backdrop-blur-md border-b border-white/5"
+  transition:persist
+>
+  <nav class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between h-16">
+    <!-- Logo -->
+    <a href="/" class="flex items-center gap-2 group" aria-label="Sai Switch home">
+      <div class="w-8 h-8 rounded-lg bg-breeze/20 flex items-center justify-center group-hover:bg-breeze/30 transition-colors">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="text-breeze">
+          <circle cx="12" cy="12" r="3" />
+          <path d="M12 1v4M12 19v4M4.22 4.22l2.83 2.83M16.95 16.95l2.83 2.83M1 12h4M19 12h4M4.22 19.78l2.83-2.83M16.95 7.05l2.83-2.83" />
+        </svg>
+      </div>
+      <span class="text-white font-semibold tracking-wide text-lg">
+        SAI<span class="text-breeze">SWITCH</span>
+      </span>
+    </a>
+
+    <!-- Desktop Nav -->
+    <ul class="hidden md:flex items-center gap-1">
+      {links.map(({ href, label }) => (
+        <li>
+          <a
+            href={href}
+            class:list={[
+              "px-4 py-2 rounded-lg text-sm font-medium transition-colors",
+              currentPath === href || (href !== "/" && currentPath.startsWith(href))
+                ? "text-breeze bg-breeze/10"
+                : "text-white/70 hover:text-white hover:bg-white/5",
+            ]}
+          >
+            {label}
+          </a>
+        </li>
+      ))}
+    </ul>
+
+    <!-- CTA -->
+    <a
+      href="/contact"
+      class="hidden md:inline-flex items-center gap-2 px-5 py-2 bg-breeze text-navy font-semibold text-sm rounded-full cta-glow"
+    >
+      Get a Quote
+    </a>
+
+    <!-- Mobile menu button -->
+    <button
+      id="mobile-menu-btn"
+      class="md:hidden text-white/70 hover:text-white p-2"
+      aria-label="Open menu"
+      aria-expanded="false"
+    >
+      <svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="2">
+        <path d="M4 6h16M4 12h16M4 18h16" />
+      </svg>
+    </button>
+  </nav>
+
+  <!-- Mobile Menu -->
+  <div
+    id="mobile-menu"
+    class="md:hidden hidden bg-navy/95 backdrop-blur-md border-t border-white/5"
+  >
+    <ul class="px-4 py-4 space-y-1">
+      {links.map(({ href, label }) => (
+        <li>
+          <a
+            href={href}
+            class:list={[
+              "block px-4 py-3 rounded-lg text-sm font-medium transition-colors",
+              currentPath === href || (href !== "/" && currentPath.startsWith(href))
+                ? "text-breeze bg-breeze/10"
+                : "text-white/70 hover:text-white hover:bg-white/5",
+            ]}
+          >
+            {label}
+          </a>
+        </li>
+      ))}
+      <li class="pt-2">
+        <a
+          href="/contact"
+          class="block text-center px-5 py-3 bg-breeze text-navy font-semibold text-sm rounded-full"
+        >
+          Get a Quote
+        </a>
+      </li>
+    </ul>
+  </div>
+</header>
+
+<script>
+  const btn = document.getElementById("mobile-menu-btn");
+  const menu = document.getElementById("mobile-menu");
+  btn?.addEventListener("click", () => {
+    const open = menu?.classList.toggle("hidden") === false;
+    btn.setAttribute("aria-expanded", String(open));
+  });
+</script>
