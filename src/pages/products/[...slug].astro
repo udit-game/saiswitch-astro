@@ -48,7 +48,7 @@ const whatsappMsg = encodeURIComponent(
       <div class="grid lg:grid-cols-2 gap-12 items-start">
 
         <!-- Image -->
-        <div class="relative rounded-3xl bg-gradient-to-br from-sky to-white p-10 flex items-center justify-center aspect-square lg:sticky lg:top-24">
+        <div class="animate-left relative rounded-3xl bg-gradient-to-br from-sky to-white p-10 flex items-center justify-center aspect-square lg:sticky lg:top-24">
           <div class="absolute top-6 left-6 px-3 py-1 rounded-full text-xs font-medium bg-navy/80 text-white capitalize">
             {product.data.category}
           </div>
@@ -65,16 +65,16 @@ const whatsappMsg = encodeURIComponent(
 
         <!-- Info -->
         <div>
-          <h1 class="text-3xl sm:text-4xl font-extrabold text-navy leading-tight">
+          <h1 class="animate-right text-3xl sm:text-4xl font-extrabold text-navy leading-tight">
             {product.data.title}
           </h1>
 
-          <p class="mt-4 text-slate text-lg leading-relaxed">
+          <p class="animate-right delay-100 mt-4 text-slate text-lg leading-relaxed">
             {product.data.description}
           </p>
 
           <!-- CTA row -->
-          <div class="mt-8 flex flex-wrap gap-3">
+          <div class="animate-in delay-200 mt-8 flex flex-wrap gap-3">
             <a
               href={`https://wa.me/919810643288?text=${whatsappMsg}`}
               target="_blank"
@@ -93,7 +93,7 @@ const whatsappMsg = encodeURIComponent(
           </div>
 
           <!-- Features -->
-          <div class="mt-10">
+          <div class="animate-in delay-300 mt-10">
             <h2 class="text-lg font-bold text-navy mb-4">Key Features</h2>
             <ul class="space-y-3">
               {product.data.features.map((f) => (
@@ -107,7 +107,7 @@ const whatsappMsg = encodeURIComponent(
 
           <!-- Specs -->
           {Object.keys(specs).length > 0 && (
-            <div class="mt-10">
+            <div class="animate-in mt-10">
               <h2 class="text-lg font-bold text-navy mb-4">Technical Specifications</h2>
               <div class="rounded-xl border border-navy/10 overflow-hidden">
                 <table class="w-full text-sm">

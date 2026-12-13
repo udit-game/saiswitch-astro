@@ -24,7 +24,7 @@ const { title, description, image, noindex } = Astro.props;
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap"
       rel="stylesheet"
     />
     <SEO title={title} description={description} image={image} noindex={noindex} />
@@ -32,7 +32,7 @@ const { title, description, image, noindex } = Astro.props;
   </head>
   <body class="min-h-screen flex flex-col">
     <!-- Scroll progress bar -->
-    <div class="scroll-progress" aria-hidden="true"></div>
+    <div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
 
     <Header />
 
@@ -66,5 +66,49 @@ const { title, description, image, noindex } = Astro.props;
         "contactType": "sales"
       }
     })} />
+
+    <!-- Scroll animations + progress bar -->
+    <script>
+      function initAnimations() {
+        // IntersectionObserver for scroll animations
+        const observer = new IntersectionObserver((entries) => {
+          entries.forEach(entry => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('is-visible');
+              observer.unobserve(entry.target);
+            }
+          });
+        }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+
+        document.querySelectorAll('.animate-in, .animate-left, .animate-right').forEach(el => {
+          observer.observe(el);
+        });
+
+        // Scroll progress bar
+        const bar = document.getElementById('scroll-progress');
+        if (bar) {
+          const updateProgress = () => {
+            const h = document.documentElement.scrollHeight - window.innerHeight;
+            const pct = h > 0 ? window.scrollY / h : 0;
+            bar.style.transform = `scaleX(${pct})`;
+          };
+          window.addEventListener('scroll', updateProgress, { passive: true });
+          updateProgress();
+        }
+
+        // Scroll indicator click
+        const indicator = document.getElementById('scroll-down');
+        if (indicator) {
+          indicator.addEventListener('click', () => {
+            const hero = indicator.closest('section');
+            const next = hero?.nextElementSibling;
+            if (next) next.scrollIntoView({ behavior: 'smooth' });
+          });
+        }
+      }
+
+      initAnimations();
+      document.addEventListener('astro:after-swap', initAnimations);
+    </script>
   </body>
 </html>

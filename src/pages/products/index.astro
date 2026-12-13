@@ -29,11 +29,11 @@ const categories = [
     </div>
 
     <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-      <p class="text-breeze font-medium text-sm tracking-widest uppercase mb-3">Our Range</p>
-      <h1 class="text-4xl sm:text-5xl font-extrabold text-white">
+      <p class="animate-in text-breeze font-medium text-sm tracking-widest uppercase mb-3">Our Range</p>
+      <h1 class="animate-in delay-100 text-4xl sm:text-5xl font-extrabold text-white">
         Products
       </h1>
-      <p class="mt-4 text-white/50 max-w-xl mx-auto">
+      <p class="animate-in delay-200 mt-4 text-white/50 max-w-xl mx-auto">
         Precision-engineered switches and controls for fan regulators, industrial panels, and electronic equipment.
       </p>
     </div>
@@ -69,7 +69,7 @@ const categories = [
         {products.map((product) => (
           <a
             href={`/products/${product.id}`}
-            class="product-card reveal-on-scroll group block rounded-2xl overflow-hidden bg-white border border-navy/5"
+            class="product-card animate-in group block rounded-2xl overflow-hidden bg-white border border-gray-100 shadow-sm hover:shadow-lg"
             data-category={product.data.category}
           >
             <!-- Image area -->
@@ -124,8 +124,8 @@ const categories = [
   <!-- ══ CTA ══ -->
   <section class="py-16 bg-gradient-to-r from-navy to-steel">
     <div class="max-w-3xl mx-auto px-4 sm:px-6 text-center">
-      <h2 class="text-2xl sm:text-3xl font-bold text-white">Need a Custom Configuration?</h2>
-      <p class="mt-3 text-white/50">We manufacture switches to your specifications. Custom shaft lengths, contact ratings, and housing colours available for OEM orders.</p>
+      <h2 class="animate-in text-2xl sm:text-3xl font-bold text-white">Need a Custom Configuration?</h2>
+      <p class="animate-in delay-100 mt-3 text-white/50">We manufacture switches to your specifications. Custom shaft lengths, contact ratings, and housing colours available for OEM orders.</p>
       <a
         href="https://wa.me/919810643288?text=Hi%2C%20I%20need%20a%20custom%20switch%20configuration"
         target="_blank"

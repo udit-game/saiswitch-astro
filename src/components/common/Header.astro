@@ -10,19 +10,19 @@ const links = [
 ---
 
 <header
-  class="fixed top-0 left-0 right-0 z-50 bg-navy/90 backdrop-blur-md border-b border-white/5"
+  class="fixed top-0 left-0 right-0 z-50 bg-white/70 backdrop-blur-xl border-b border-gray-200/50 shadow-sm"
   transition:persist="header"
 >
   <nav class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between h-16">
     <!-- Logo -->
     <a href="/" class="flex items-center gap-2 group" aria-label="Sai Switch home">
-      <div class="w-8 h-8 rounded-lg bg-breeze/20 flex items-center justify-center group-hover:bg-breeze/30 transition-colors">
+      <div class="w-8 h-8 rounded-lg bg-breeze/15 flex items-center justify-center group-hover:bg-breeze/25 transition-colors">
         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="text-breeze">
           <circle cx="12" cy="12" r="3" />
           <path d="M12 1v4M12 19v4M4.22 4.22l2.83 2.83M16.95 16.95l2.83 2.83M1 12h4M19 12h4M4.22 19.78l2.83-2.83M16.95 7.05l2.83-2.83" />
         </svg>
       </div>
-      <span class="text-white font-semibold tracking-wide text-lg">
+      <span class="text-navy font-semibold tracking-wide text-lg" style="font-family: var(--font-heading)">
         SAI<span class="text-breeze">SWITCH</span>
       </span>
     </a>
@@ -38,7 +38,7 @@ const links = [
               "px-4 py-2 rounded-lg text-sm font-medium transition-colors",
               currentPath === href || (href !== "/" && currentPath.startsWith(href))
                 ? "text-breeze bg-breeze/10"
-                : "text-white/70 hover:text-white hover:bg-white/5",
+                : "text-navy/60 hover:text-navy hover:bg-navy/5",
             ]}
           >
             {label}
@@ -58,7 +58,7 @@ const links = [
     <!-- Mobile menu button -->
     <button
       id="mobile-menu-btn"
-      class="md:hidden text-white/70 hover:text-white p-2"
+      class="md:hidden text-navy/60 hover:text-navy p-2"
       aria-label="Open menu"
       aria-expanded="false"
     >
@@ -71,7 +71,7 @@ const links = [
   <!-- Mobile Menu -->
   <div
     id="mobile-menu"
-    class="md:hidden hidden bg-navy/95 backdrop-blur-md border-t border-white/5"
+    class="md:hidden hidden bg-white/90 backdrop-blur-xl border-t border-gray-200/50"
   >
     <ul class="px-4 py-4 space-y-1">
       {links.map(({ href, label }) => (
@@ -83,7 +83,7 @@ const links = [
               "block px-4 py-3 rounded-lg text-sm font-medium transition-colors",
               currentPath === href || (href !== "/" && currentPath.startsWith(href))
                 ? "text-breeze bg-breeze/10"
-                : "text-white/70 hover:text-white hover:bg-white/5",
+                : "text-navy/60 hover:text-navy hover:bg-navy/5",
             ]}
           >
             {label}
@@ -104,7 +104,6 @@ const links = [
 
 <script>
   function setupNav() {
-    // Mobile menu toggle
     const btn = document.getElementById("mobile-menu-btn");
     const menu = document.getElementById("mobile-menu");
     btn?.addEventListener("click", () => {
@@ -112,32 +111,26 @@ const links = [
       btn.setAttribute("aria-expanded", String(open));
     });
 
-    // Update active nav link based on current path
     function updateActiveLink() {
       const path = window.location.pathname;
       document.querySelectorAll("[data-nav-link]").forEach((link) => {
         const href = link.getAttribute("href") || "";
-        const isActive = href === "/"
-          ? path === "/"
-          : path.startsWith(href);
+        const isActive = href === "/" ? path === "/" : path.startsWith(href);
 
         if (isActive) {
-          link.classList.remove("text-white/70", "hover:text-white", "hover:bg-white/5");
+          link.classList.remove("text-navy/60", "hover:text-navy", "hover:bg-navy/5");
           link.classList.add("text-breeze", "bg-breeze/10");
         } else {
           link.classList.remove("text-breeze", "bg-breeze/10");
-          link.classList.add("text-white/70", "hover:text-white", "hover:bg-white/5");
+          link.classList.add("text-navy/60", "hover:text-navy", "hover:bg-navy/5");
         }
       });
 
-      // Close mobile menu on navigation
       menu?.classList.add("hidden");
       btn?.setAttribute("aria-expanded", "false");
     }
 
     updateActiveLink();
-
-    // Re-run after View Transitions swap
     document.addEventListener("astro:after-swap", updateActiveLink);
   }
 
