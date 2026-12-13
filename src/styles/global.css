@@ -38,12 +38,19 @@
 html {
   scroll-behavior: smooth;
   -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
 }
 
 body {
   font-family: var(--font-body);
   color: var(--color-navy);
   background: var(--color-ice);
+  overflow-x: hidden;
+}
+
+/* Prevent animated elements from causing horizontal scroll */
+section {
+  overflow-x: clip;
 }
 
 h1, h2, h3, h4, h5, h6 {
@@ -68,7 +75,7 @@ h1, h2, h3, h4, h5, h6 {
 
 .animate-left {
   opacity: 0;
-  transform: translateX(-60px);
+  transform: translateX(-40px);
   transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1),
               transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
 }
@@ -79,13 +86,20 @@ h1, h2, h3, h4, h5, h6 {
 
 .animate-right {
   opacity: 0;
-  transform: translateX(60px);
+  transform: translateX(40px);
   transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1),
               transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
 }
 .animate-right.is-visible {
   opacity: 1;
   transform: translateX(0);
+}
+
+/* On mobile, use smaller translate to prevent overflow */
+@media (max-width: 640px) {
+  .animate-left { transform: translateX(-20px); }
+  .animate-right { transform: translateX(20px); }
+  .animate-in { transform: translateY(24px); }
 }
 
 /* Stagger delays */

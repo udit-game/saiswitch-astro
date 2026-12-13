@@ -69,7 +69,9 @@ const { title, description, image, noindex } = Astro.props;
 
     <!-- Scroll animations + progress bar -->
     <script>
-      function initAnimations() {
+      let scrollHandler: (() => void) | null = null;
+
+      document.addEventListener('astro:page-load', () => {
         // IntersectionObserver for scroll animations
         const observer = new IntersectionObserver((entries) => {
           entries.forEach(entry => {
@@ -81,34 +83,69 @@ const { title, description, image, noindex } = Astro.props;
         }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
 
         document.querySelectorAll('.animate-in, .animate-left, .animate-right').forEach(el => {
-          observer.observe(el);
+          // Reset visibility for new page content
+          if (!el.classList.contains('is-visible')) {
+            observer.observe(el);
+          }
         });
 
-        // Scroll progress bar
+        // Scroll progress bar — remove old listener, add fresh
         const bar = document.getElementById('scroll-progress');
         if (bar) {
-          const updateProgress = () => {
+          if (scrollHandler) window.removeEventListener('scroll', scrollHandler);
+          scrollHandler = () => {
             const h = document.documentElement.scrollHeight - window.innerHeight;
             const pct = h > 0 ? window.scrollY / h : 0;
             bar.style.transform = `scaleX(${pct})`;
           };
-          window.addEventListener('scroll', updateProgress, { passive: true });
-          updateProgress();
+          window.addEventListener('scroll', scrollHandler, { passive: true });
+          scrollHandler();
         }
 
         // Scroll indicator click
         const indicator = document.getElementById('scroll-down');
         if (indicator) {
-          indicator.addEventListener('click', () => {
-            const hero = indicator.closest('section');
+          const fresh = indicator.cloneNode(true) as HTMLElement;
+          indicator.parentNode?.replaceChild(fresh, indicator);
+          fresh.addEventListener('click', () => {
+            const hero = fresh.closest('section');
             const next = hero?.nextElementSibling;
             if (next) next.scrollIntoView({ behavior: 'smooth' });
           });
         }
-      }
 
-      initAnimations();
-      document.addEventListener('astro:after-swap', initAnimations);
+        // Counter animation
+        document.querySelectorAll('[data-counter]').forEach(el => {
+          const cObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+              if (!entry.isIntersecting) return;
+              const target = parseInt((entry.target as HTMLElement).dataset.counter!, 10);
+              const suffix = (entry.target as HTMLElement).dataset.suffix || '';
+              const start = performance.now();
+              const duration = 2000;
+
+              function update(now: number) {
+                const progress = Math.min((now - start) / duration, 1);
+                const eased = 1 - Math.pow(1 - progress, 3);
+                const current = Math.round(eased * target);
+
+                if (target >= 100000) {
+                  entry.target.textContent = Math.round(current / 100000) + 'L' + suffix;
+                } else if (target >= 1000) {
+                  entry.target.textContent = current.toLocaleString('en-IN') + suffix;
+                } else {
+                  entry.target.textContent = current + suffix;
+                }
+
+                if (progress < 1) requestAnimationFrame(update);
+              }
+              requestAnimationFrame(update);
+              cObserver.unobserve(entry.target);
+            });
+          }, { threshold: 0.5 });
+          cObserver.observe(el);
+        });
+      });
     </script>
   </body>
 </html>
