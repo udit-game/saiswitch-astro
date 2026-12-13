@@ -102,7 +102,7 @@ import BaseLayout from "@layouts/BaseLayout.astro";
         <div class="lg:col-span-3 reveal-on-scroll">
           <div class="p-8 rounded-2xl bg-white border border-navy/5">
             <h2 class="text-xl font-bold text-navy mb-6">Send Us a Message</h2>
-            <form action="#" method="POST" class="space-y-5">
+            <form id="contact-form" class="space-y-5">
               <div class="grid sm:grid-cols-2 gap-5">
                 <div>
                   <label for="name" class="block text-sm font-medium text-navy mb-1.5">Full Name</label>
@@ -207,4 +207,51 @@ import BaseLayout from "@layouts/BaseLayout.astro";
     },
     "priceRange": "₹₹"
   })} />
+
+  <script>
+    function setupContactForm() {
+      const form = document.getElementById("contact-form") as HTMLFormElement | null;
+      if (!form) return;
+
+      form.addEventListener("submit", (e) => {
+        e.preventDefault();
+
+        const name = (form.querySelector("#name") as HTMLInputElement)?.value || "";
+        const phone = (form.querySelector("#phone") as HTMLInputElement)?.value || "";
+        const email = (form.querySelector("#email") as HTMLInputElement)?.value || "";
+        const message = (form.querySelector("#message") as HTMLTextAreaElement)?.value || "";
+
+        const text = [
+          `Hi, I'd like to inquire about Sai Switch products.`,
+          ``,
+          `Name: ${name}`,
+          phone ? `Phone: ${phone}` : "",
+          `Email: ${email}`,
+          ``,
+          `Message:`,
+          message,
+        ]
+          .filter(Boolean)
+          .join("\n");
+
+        const whatsappUrl = `https://wa.me/919810643288?text=${encodeURIComponent(text)}`;
+        window.open(whatsappUrl, "_blank", "noopener");
+
+        // Show confirmation
+        const btn = form.querySelector("button[type='submit']") as HTMLButtonElement;
+        if (btn) {
+          const originalText = btn.textContent;
+          btn.textContent = "✓ Opening WhatsApp...";
+          btn.disabled = true;
+          setTimeout(() => {
+            btn.textContent = originalText;
+            btn.disabled = false;
+          }, 3000);
+        }
+      });
+    }
+
+    setupContactForm();
+    document.addEventListener("astro:after-swap", setupContactForm);
+  </script>
 </BaseLayout>

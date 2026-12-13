@@ -1,5 +1,6 @@
 ---
 import BaseLayout from "@layouts/BaseLayout.astro";
+import HeroModel from "@components/interactive/HeroModel";
 import { getCollection } from "astro:content";
 
 const products = (await getCollection("products")).sort(
@@ -65,18 +66,12 @@ const featured = products.slice(0, 4);
         </div>
       </div>
 
-      <!-- Hero visual: product image placeholder with glow -->
-      <div class="relative flex items-center justify-center">
+      <!-- Hero visual: 3D model -->
+      <div class="relative flex items-center justify-center h-[400px] lg:h-[500px]">
         <div class="absolute w-72 h-72 rounded-full bg-breeze/10 blur-[80px]" aria-hidden="true"></div>
-        <img
-          src="/images/products/IMG_4788.webp"
-          alt="Sai Switch rotary thermostat switch"
-          width="400"
-          height="400"
-          class="relative drop-shadow-2xl"
-          loading="eager"
-          transition:name="hero-product"
-        />
+        <div class="relative w-full h-full">
+          <HeroModel client:only="react" />
+        </div>
       </div>
     </div>
 

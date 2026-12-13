@@ -11,7 +11,7 @@ const links = [
 
 <header
   class="fixed top-0 left-0 right-0 z-50 bg-navy/90 backdrop-blur-md border-b border-white/5"
-  transition:persist
+  transition:persist="header"
 >
   <nav class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between h-16">
     <!-- Logo -->
@@ -33,6 +33,7 @@ const links = [
         <li>
           <a
             href={href}
+            data-nav-link
             class:list={[
               "px-4 py-2 rounded-lg text-sm font-medium transition-colors",
               currentPath === href || (href !== "/" && currentPath.startsWith(href))
@@ -77,6 +78,7 @@ const links = [
         <li>
           <a
             href={href}
+            data-nav-link
             class:list={[
               "block px-4 py-3 rounded-lg text-sm font-medium transition-colors",
               currentPath === href || (href !== "/" && currentPath.startsWith(href))
@@ -101,10 +103,44 @@ const links = [
 </header>
 
 <script>
-  const btn = document.getElementById("mobile-menu-btn");
-  const menu = document.getElementById("mobile-menu");
-  btn?.addEventListener("click", () => {
-    const open = menu?.classList.toggle("hidden") === false;
-    btn.setAttribute("aria-expanded", String(open));
-  });
+  function setupNav() {
+    // Mobile menu toggle
+    const btn = document.getElementById("mobile-menu-btn");
+    const menu = document.getElementById("mobile-menu");
+    btn?.addEventListener("click", () => {
+      const open = menu?.classList.toggle("hidden") === false;
+      btn.setAttribute("aria-expanded", String(open));
+    });
+
+    // Update active nav link based on current path
+    function updateActiveLink() {
+      const path = window.location.pathname;
+      document.querySelectorAll("[data-nav-link]").forEach((link) => {
+        const href = link.getAttribute("href") || "";
+        const isActive = href === "/"
+          ? path === "/"
+          : path.startsWith(href);
+
+        if (isActive) {
+          link.classList.remove("text-white/70", "hover:text-white", "hover:bg-white/5");
+          link.classList.add("text-breeze", "bg-breeze/10");
+        } else {
+          link.classList.remove("text-breeze", "bg-breeze/10");
+          link.classList.add("text-white/70", "hover:text-white", "hover:bg-white/5");
+        }
+      });
+
+      // Close mobile menu on navigation
+      menu?.classList.add("hidden");
+      btn?.setAttribute("aria-expanded", "false");
+    }
+
+    updateActiveLink();
+
+    // Re-run after View Transitions swap
+    document.addEventListener("astro:after-swap", updateActiveLink);
+  }
+
+  setupNav();
+  document.addEventListener("astro:after-swap", setupNav);
 </script>
