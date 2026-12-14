@@ -1,15 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" fill="none">
-  <!-- Navy rounded square background -->
-  <rect width="32" height="32" rx="7" fill="#102A43"/>
-  <!-- Rotary switch knob ring (brand identity) -->
-  <circle cx="16" cy="16" r="11" stroke="#C8B99A" stroke-width="1.5" opacity="0.3"/>
-  <!-- Switch position dots -->
-  <circle cx="16" cy="5.5" r="1.2" fill="#C8B99A" opacity="0.5"/>
-  <circle cx="25" cy="11" r="1.2" fill="#C8B99A" opacity="0.5"/>
-  <circle cx="25" cy="21" r="1.2" fill="#C8B99A" opacity="0.5"/>
-  <circle cx="16" cy="26.5" r="1.2" fill="#C8B99A" opacity="0.5"/>
-  <circle cx="7" cy="21" r="1.2" fill="#C8B99A" opacity="0.5"/>
-  <circle cx="7" cy="11" r="1.2" fill="#C8B99A" opacity="0.5"/>
-  <!-- Bold "S" lettermark in brand breeze/sand color -->
-  <text x="16" y="21.5" text-anchor="middle" font-family="system-ui, sans-serif" font-weight="800" font-size="17" fill="#C8B99A">S</text>
+  <rect width="32" height="32" rx="6" fill="#102A43"/>
+  <text x="16" y="15.5" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-weight="800" font-size="13.5" fill="#4A90D9" letter-spacing="0.5">SAI</text>
+  <text x="16" y="23" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-weight="700" font-size="7" fill="#B35A33" letter-spacing="0.3">SWITCH</text>
 </svg>
