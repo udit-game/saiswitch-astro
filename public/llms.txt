@@ -1,0 +1,25 @@
+# Sai Switch
+
+> Sai Switch is a manufacturer of premium rotary switches, fan regulators, potentiometers and industrial control switches, based in Faridabad, India.
+
+## Products
+
+- [Rotary Thermostat Switch](https://saiswitch.com/products/rotary-thermostat-switch): High-precision rotary thermostat switch for fan regulators and appliance temperature control. Made in India with durable construction and reliable performance.
+- [Extended Shaft Sensor Switch](https://saiswitch.com/products/extended-shaft-temperature-sensor): Temperature sensor switch with extended shaft for deep-panel mounting. Engineered for appliances requiring precise thermal cutoff and regulation.
+- [Blue Compact Rotary Switch](https://saiswitch.com/products/blue-compact-rotary-switch): Compact rotary switch in blue housing, ideal for modular fan regulators and space-constrained electrical panels. Indian electronics grade quality.
+- [Micro Orange Precision Switch](https://saiswitch.com/products/micro-orange-precision-switch): Sub-miniature precision switch in orange housing for instrumentation, control panels, and electronic test equipment. Bharat-manufactured quality.
+- [PCB Mount Thermal Switch](https://saiswitch.com/products/pcb-mount-thermal-switch): Miniature thermal cutoff switch for direct PCB mounting. Protects circuit boards and components from thermal runaway and overheating.
+- [Blue Heavy-Duty Toggle Switch](https://saiswitch.com/products/blue-heavy-duty-toggle-switch): Heavy-duty toggle switch rated for industrial loads. Blue actuator with chrome-plated brass bushing for panel-mount applications.
+- [Green Eco-Friendly Toggle Switch](https://saiswitch.com/products/green-eco-friendly-toggle-switch): Eco-friendly toggle switch with halogen-free housing and RoHS-compliant materials. Green actuator designates eco-rated circuits.
+- [Black Industrial Control Switch](https://saiswitch.com/products/black-industrial-control-switch): Multi-position rotary selector switch for industrial control panels. Black housing with detented positions for motor control and machine operation.
+- [Dual Terminal Sensor Switch](https://saiswitch.com/products/dual-terminal-sensor-switch): Precision sensor switch with dual terminal outputs for redundant sensing and differential control applications. Built for instrumentation-grade reliability.
+
+## Company
+
+- [About Sai Switch](https://saiswitch.com/about): Who we are, our pillars and location.
+- [Contact](https://saiswitch.com/contact): Phone, WhatsApp, office and factory address, and an enquiry form.
+
+## Optional
+
+- [All products](https://saiswitch.com/products): Full catalogue with category filters.
+- [Sitemap](https://saiswitch.com/sitemap-index.xml): All pages on the site.

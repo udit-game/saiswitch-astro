@@ -1,0 +1,25 @@
+{
+  "entries": [
+    {
+      "identifier": "urn:air:saiswitch.com:docs:llms-txt",
+      "displayName": "Sai Switch site summary (llms.txt)",
+      "type": "text/markdown",
+      "url": "https://saiswitch.com/llms.txt",
+      "representativeQueries": [
+        "What rotary switches does Sai Switch make?",
+        "Where is Sai Switch located?",
+        "Who manufactures fan regulators in India?"
+      ]
+    },
+    {
+      "identifier": "urn:air:saiswitch.com:docs:sitemap",
+      "displayName": "Sai Switch sitemap",
+      "type": "application/xml",
+      "url": "https://saiswitch.com/sitemap-index.xml",
+      "representativeQueries": [
+        "List all pages on saiswitch.com",
+        "Which product pages does Sai Switch have?"
+      ]
+    }
+  ]
+}
