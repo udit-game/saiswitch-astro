@@ -2,7 +2,7 @@
 title: "Black Industrial Control Switch – Multi-Position Selector"
 shortName: "Black Industrial Control Switch"
 description: "Multi-position rotary selector switch for industrial control panels. Black housing with detented positions for motor control and machine operation."
-image: "/images/products/IMG_4795.webp"
+image: "../../assets/products/IMG_4795.webp"
 category: industrial
 features:
   - "Multi-position selector (2 to 6 positions)"

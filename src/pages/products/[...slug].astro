@@ -1,5 +1,6 @@
 ---
 import BaseLayout from "@layouts/BaseLayout.astro";
+import { Image } from "astro:assets";
 import { getCollection, render } from "astro:content";
 
 export async function getStaticPaths() {
@@ -27,7 +28,7 @@ const whatsappMsg = encodeURIComponent(
 <BaseLayout
   title={`${product.data.shortName} – Sai Switch`}
   description={product.data.description}
-  image={product.data.image}
+  image={product.data.image.src}
 >
   <!-- ══ BREADCRUMB ══ -->
   <div class="bg-ice border-b border-navy/5">
@@ -52,13 +53,15 @@ const whatsappMsg = encodeURIComponent(
           <div class="absolute top-6 left-6 px-3 py-1 rounded-full text-xs font-medium bg-navy/80 text-white capitalize">
             {product.data.category}
           </div>
-          <img
+          <!-- Main product photo is the LCP candidate on this page: load it eagerly with high priority -->
+          <Image
             src={product.data.image}
             alt={product.data.shortName}
-            width="480"
-            height="480"
+            widths={[320, 480, 640]}
+            sizes="(min-width: 1024px) 480px, 90vw"
             class="object-contain drop-shadow-xl"
             loading="eager"
+            fetchpriority="high"
             transition:name={`product-img-${product.id}`}
           />
         </div>
@@ -142,11 +145,11 @@ const whatsappMsg = encodeURIComponent(
           {related.map((rel) => (
             <a href={`/products/${rel.id}`} class="product-card group block rounded-2xl bg-ice border border-navy/5 overflow-hidden">
               <div class="aspect-[4/3] bg-gradient-to-br from-sky to-ice p-6 flex items-center justify-center">
-                <img src={rel.data.image} alt={rel.data.shortName} width="200" height="200" class="object-contain group-hover:scale-105 transition-transform duration-500" loading="lazy" />
+                <Image src={rel.data.image} alt={rel.data.shortName} widths={[240, 480]} sizes="(min-width: 1024px) 240px, (min-width: 640px) 33vw, 80vw" class="object-contain group-hover:scale-105 transition-transform duration-500" loading="lazy" />
               </div>
               <div class="p-5">
                 <h3 class="font-semibold text-navy text-sm group-hover:text-breeze transition-colors">{rel.data.shortName}</h3>
-                <span class="inline-flex items-center gap-1 mt-2 text-breeze text-xs font-medium">
+                <span class="inline-flex items-center gap-1 mt-2 text-breeze-text text-xs font-medium">
                   View Details <svg width="12" height="12" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h6M6 3l3 3-3 3"/></svg>
                 </span>
               </div>
@@ -163,7 +166,7 @@ const whatsappMsg = encodeURIComponent(
     "@type": "Product",
     "name": product.data.title,
     "description": product.data.description,
-    "image": new URL(product.data.image, Astro.site).toString(),
+    "image": new URL(product.data.image.src, Astro.site).toString(),
     "brand": { "@type": "Brand", "name": "Sai Switch" },
     "manufacturer": {
       "@type": "Organization",

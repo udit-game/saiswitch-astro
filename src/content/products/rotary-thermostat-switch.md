@@ -2,7 +2,7 @@
 title: "Rotary Thermostat Switch – Precision Temperature Control"
 shortName: "Rotary Thermostat Switch"
 description: "High-precision rotary thermostat switch for fan regulators and appliance temperature control. Made in India with durable construction and reliable performance."
-image: "/images/products/IMG_4788.webp"
+image: "../../assets/products/IMG_4788.webp"
 category: rotary
 features:
   - "Smooth 5-step rotary action"

@@ -2,7 +2,7 @@
 title: "PCB Mount Thermal Switch – Circuit Board Protection"
 shortName: "PCB Mount Thermal Switch"
 description: "Miniature thermal cutoff switch for direct PCB mounting. Protects circuit boards and components from thermal runaway and overheating."
-image: "/images/products/IMG_4792.webp"
+image: "../../assets/products/IMG_4792.webp"
 category: thermal
 features:
   - "Direct PCB soldering — no wires needed"

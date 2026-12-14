@@ -2,7 +2,7 @@
 title: "Blue Heavy-Duty Toggle Switch – Industrial ON/OFF Control"
 shortName: "Blue Heavy-Duty Toggle Switch"
 description: "Heavy-duty toggle switch rated for industrial loads. Blue actuator with chrome-plated brass bushing for panel-mount applications."
-image: "/images/products/IMG_4793.webp"
+image: "../../assets/products/IMG_4793.webp"
 category: toggle
 features:
   - "15A industrial current rating"
