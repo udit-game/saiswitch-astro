@@ -2,7 +2,7 @@
 title: "Extended Shaft Temperature Sensor Switch – Deep-Panel Control"
 shortName: "Extended Shaft Sensor Switch"
 description: "Temperature sensor switch with extended shaft for deep-panel mounting. Engineered for appliances requiring precise thermal cutoff and regulation."
-image: "/images/products/IMG_4789.webp"
+image: "../../assets/products/IMG_4789.webp"
 category: thermal
 features:
   - "Extended 25mm brass shaft for deep-panel applications"

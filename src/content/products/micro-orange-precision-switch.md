@@ -2,7 +2,7 @@
 title: "Micro Orange Precision Switch – Sub-Miniature Control"
 shortName: "Micro Orange Precision Switch"
 description: "Sub-miniature precision switch in orange housing for instrumentation, control panels, and electronic test equipment. Bharat-manufactured quality."
-image: "/images/products/IMG_4791.webp"
+image: "../../assets/products/IMG_4791.webp"
 category: precision
 features:
   - "Sub-miniature 12mm form factor"

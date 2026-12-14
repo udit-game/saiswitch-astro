@@ -2,7 +2,7 @@
 title: "Green Eco-Friendly Toggle Switch – Sustainable Design"
 shortName: "Green Eco-Friendly Toggle Switch"
 description: "Eco-friendly toggle switch with halogen-free housing and RoHS-compliant materials. Green actuator designates eco-rated circuits."
-image: "/images/products/IMG_4794.webp"
+image: "../../assets/products/IMG_4794.webp"
 category: toggle
 features:
   - "Halogen-free, RoHS-compliant housing"

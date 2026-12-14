@@ -1,5 +1,6 @@
 ---
 import BaseLayout from "@layouts/BaseLayout.astro";
+import { Image } from "astro:assets";
 import { getCollection } from "astro:content";
 
 const products = (await getCollection("products")).sort(
@@ -74,11 +75,11 @@ const categories = [
           >
             <!-- Image area -->
             <div class="relative aspect-[4/3] bg-gradient-to-br from-sky to-ice p-8 flex items-center justify-center overflow-hidden">
-              <img
+              <Image
                 src={product.data.image}
                 alt={product.data.shortName}
-                width="280"
-                height="280"
+                widths={[280, 560]}
+                sizes="(min-width: 1024px) 25vw, (min-width: 640px) 50vw, 100vw"
                 class="object-contain group-hover:scale-110 transition-transform duration-700"
                 loading="lazy"
                 transition:name={`product-img-${product.id}`}
@@ -108,11 +109,11 @@ const categories = [
               </div>
 
               <div class="mt-5 flex items-center justify-between">
-                <span class="inline-flex items-center gap-1 text-breeze text-sm font-semibold">
+                <span class="inline-flex items-center gap-1 text-breeze-text text-sm font-semibold">
                   View Details
                   <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 7h8M7 3l4 4-4 4"/></svg>
                 </span>
-                <span class="text-xs text-slate/50">Sai Switch</span>
+                <span class="text-xs text-slate">Sai Switch</span>
               </div>
             </div>
           </a>

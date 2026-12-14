@@ -2,7 +2,7 @@
 title: "Dual Terminal Sensor Switch – Twin-Output Precision Control"
 shortName: "Dual Terminal Sensor Switch"
 description: "Precision sensor switch with dual terminal outputs for redundant sensing and differential control applications. Built for instrumentation-grade reliability."
-image: "/images/products/IMG_4796.webp"
+image: "../../assets/products/IMG_4796.webp"
 category: precision
 features:
   - "Dual independent output terminals"

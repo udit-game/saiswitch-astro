@@ -2,7 +2,7 @@
 title: "Blue Compact Rotary Switch – Space-Saving Fan Regulator"
 shortName: "Blue Compact Rotary Switch"
 description: "Compact rotary switch in blue housing, ideal for modular fan regulators and space-constrained electrical panels. Indian electronics grade quality."
-image: "/images/products/IMG_4790.webp"
+image: "../../assets/products/IMG_4790.webp"
 category: rotary
 features:
   - "Compact 16mm body for tight panel spaces"

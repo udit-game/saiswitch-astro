@@ -1,6 +1,8 @@
 ---
 import BaseLayout from "@layouts/BaseLayout.astro";
+import { Image } from "astro:assets";
 import { getCollection } from "astro:content";
+import heroImage from "@assets/hero/hero.webp";
 
 const products = (await getCollection("products")).sort(
   (a, b) => a.data.order - b.data.order
@@ -14,8 +16,19 @@ const featured = products.slice(0, 4);
 >
   <!-- ══ HERO ══ -->
   <section class="relative min-h-screen flex items-center overflow-hidden">
-    <!-- Background image with overlay -->
-    <div class="absolute inset-0 bg-cover bg-center" style="background-image: url('/images/products/hero.webp');" aria-hidden="true"></div>
+    <!-- Background image (a real <img>, not CSS background-image, so the browser can discover it early
+         and fetch it at high priority — this is the page's Largest Contentful Paint element) -->
+    <Image
+      src={heroImage}
+      alt=""
+      aria-hidden="true"
+      widths={[800, 1200, 1600]}
+      sizes="100vw"
+      class="absolute inset-0 w-full h-full object-cover object-center"
+      loading="eager"
+      fetchpriority="high"
+      decoding="async"
+    />
     <div class="absolute inset-0 bg-gradient-to-r from-navy/90 via-navy/80 to-navy/60" aria-hidden="true"></div>
 
     <!-- Floating particles -->
@@ -148,11 +161,11 @@ const featured = products.slice(0, 4);
             class={`product-card animate-in delay-${(i + 1) * 100} group block rounded-2xl bg-white border border-gray-100 shadow-sm overflow-hidden`}
           >
             <div class="aspect-square bg-gradient-to-br from-sky to-ice p-6 flex items-center justify-center">
-              <img
+              <Image
                 src={product.data.image}
                 alt={product.data.shortName}
-                width="240"
-                height="240"
+                widths={[240, 480]}
+                sizes="(min-width: 1024px) 25vw, (min-width: 640px) 50vw, 100vw"
                 class="object-contain group-hover:scale-105 transition-transform duration-500"
                 loading="lazy"
               />
@@ -164,7 +177,7 @@ const featured = products.slice(0, 4);
               <p class="mt-1.5 text-slate text-xs leading-relaxed line-clamp-2">
                 {product.data.description}
               </p>
-              <span class="inline-flex items-center gap-1 mt-3 text-breeze text-xs font-medium">
+              <span class="inline-flex items-center gap-1 mt-3 text-breeze-text text-xs font-medium">
                 View Details
                 <svg width="12" height="12" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h6M6 3l3 3-3 3"/></svg>
               </span>
