@@ -8,6 +8,12 @@ import "@styles/global.css";
 import "@fontsource-variable/dm-sans";
 import "@fontsource-variable/space-grotesk";
 
+// Import the Latin woff2 files so Vite resolves their hashed paths at build time.
+// We preload these in <head> so the browser fetches them in parallel with the CSS,
+// instead of waiting for CSS → parse → font request (which delays FCP).
+import dmSansLatin from "@fontsource-variable/dm-sans/files/dm-sans-latin-wght-normal.woff2?url";
+import spaceGroteskLatin from "@fontsource-variable/space-grotesk/files/space-grotesk-latin-wght-normal.woff2?url";
+
 interface Props {
   title: string;
   description: string;
@@ -24,6 +30,11 @@ const { title, description, image, noindex } = Astro.props;
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <!-- Preload the two Latin font files so the browser fetches them in parallel
+         with the stylesheet, not after it. This eliminates the CSS→font waterfall
+         and brings FCP forward (text renders immediately via font-display:swap). -->
+    <link rel="preload" href={dmSansLatin} as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href={spaceGroteskLatin} as="font" type="font/woff2" crossorigin />
     <SEO title={title} description={description} image={image} noindex={noindex} />
     <ClientRouter />
   </head>

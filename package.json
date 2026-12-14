@@ -5,9 +5,9 @@
   "description": "Sai Switch – Premium Rotary Switches, Fan Regulators & Potentiometers",
   "scripts": {
     "dev": "astro dev",
-    "build": "astro build",
+    "build": "astro build && node scripts/inject-early-hints.mjs",
     "preview": "astro preview",
-    "deploy": "astro build && npx wrangler@latest deploy"
+    "deploy": "astro build && node scripts/inject-early-hints.mjs && npx wrangler@latest deploy"
   },
   "keywords": [
     "rotary-switch",
